@@ -3,41 +3,41 @@ import Reveal from "./Reveal";
 const capabilities = [
   {
     index: "01",
-    title: "ARQUITETURA CLOUD & ESCALA",
+    title: "SISTEMAS QUE CRESCEM SEM QUEBRAR",
     description:
-      "Sistemas distribuídos desenhados para carga real, custo previsível e falha parcial. Infraestrutura como código, sem caixas-pretas.",
+      "Preparamos a base para receber mais clientes, mais dados e picos de acesso — com custo previsível e sem sustos no caminho.",
     items: [
-      "AWS / GCP / AZURE",
-      "KUBERNETES / TERRAFORM",
-      "OBSERVABILIDADE DISTRIBUÍDA",
-      "SRE / CAPACIDADE / CUSTO",
-      "MULTI-REGION / RESILIÊNCIA",
+      "NUVEM: AWS / GOOGLE / AZURE",
+      "CRESCE COM A DEMANDA",
+      "MONITORAMENTO 24/7",
+      "CUSTO SOB CONTROLE",
+      "NÃO PARA SE ALGO FALHAR",
     ],
   },
   {
     index: "02",
-    title: "ENGENHARIA DE IA & AGENTES",
+    title: "INTELIGÊNCIA ARTIFICIAL QUE FUNCIONA DE VERDADE",
     description:
-      "IA aplicada a operações reais: inferência econômica, contexto confiável e sistemas avaliáveis. Sem demo, sem alucinação de negócio.",
+      "Colocamos IA para resolver tarefas reais do seu dia a dia, com resultados confiáveis e custo que faz sentido — sem promessa vazia.",
     items: [
-      "LLM APLICADA / ROTEAMENTO",
-      "RAG / VECTOR SEARCH",
-      "AGENTES / TOOL USE",
-      "AVALIAÇÃO OFFLINE / GUARDRAILS",
-      "INFERÊNCIA DE BAIXO CUSTO",
+      "ATENDIMENTO AUTOMÁTICO",
+      "BUSCA INTELIGENTE",
+      "AGENTES QUE EXECUTAM TAREFAS",
+      "TESTADO ANTES DE USAR",
+      "CUSTO BAIXO POR CONSULTA",
     ],
   },
   {
     index: "03",
-    title: "MODERNIZAÇÃO DE SISTEMAS LEGADOS",
+    title: "MODERNIZAR SEM PARAR A OPERAÇÃO",
     description:
-      "Migração incremental de plataformas críticas, com rollback real e zero janela de parada. Legado não é reescrito: é substituído com engenharia.",
+      "Atualizamos sistemas antigos aos poucos, sem parar o negócio e sem risco de perder dados. Nada de virar tudo do avesso de uma vez.",
     items: [
-      "STRANGLER PATTERN",
-      "MIGRAÇÃO DE DADOS / SHADOW READS",
-      "APIs / CONTRATOS / BFF",
-      "ZERO-DOWNTIME CUTOVER",
-      "LEGACY ASSESSMENT",
+      "MIGRAÇÃO POR ETAPAS",
+      "SEM PERDER DADOS",
+      "INTEGRA COM O QUE JÁ EXISTE",
+      "TROCA SEM PARADA",
+      "AVALIAÇÃO DO SISTEMA ATUAL",
     ],
   },
 ];
@@ -52,18 +52,18 @@ export default function Capabilities() {
             <span className="eyebrow text-bone/55">CAPACIDADES</span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="eyebrow text-bone/40">03 ÁREAS<span className="hidden sm:inline"> / ENGENHARIA APLICADA</span></span>
+            <span className="eyebrow text-bone/40">03 FRENTES<span className="hidden sm:inline"> / NA PRÁTICA</span></span>
             <span className="hidden h-3 w-px bg-bone/15 sm:block" />
-            <span className="eyebrow hidden text-bone/40 sm:inline">STACK-AGNOSTIC</span>
+            <span className="eyebrow hidden text-bone/40 sm:inline">SOB MEDIDA</span>
           </div>
         </div>
 
         <div className="grid grid-cols-12 gap-x-5 gap-y-8 pb-10 pt-10 md:pb-14 md:pt-14">
           <Reveal className="col-span-12 lg:col-span-8">
             <h2 className="display-title text-[clamp(2.7rem,6.8vw,6.5rem)] text-bone">
-              CAPACIDADES
+              COMO
               <br />
-              NUCLEARES<span className="text-signal">.</span>
+              AJUDAMOS<span className="text-signal">.</span>
             </h2>
           </Reveal>
           <Reveal
@@ -71,9 +71,9 @@ export default function Capabilities() {
             delay={0.08}
           >
             <p className="max-w-sm text-[11px] leading-[1.9] text-bone/60 lg:text-right">
-              Três frentes técnicas, um mesmo princípio: decisões estruturais
-              antes de ferramentas. Atuação como arquiteto e executor, do
-              diagnóstico ao sistema em operação.
+              Três frentes, um mesmo jeito de trabalhar: resolver o problema
+              certo, do começo ao fim. Você fala direto com quem está de fato
+              colocando a mão na massa.
             </p>
           </Reveal>
         </div>
@@ -140,10 +140,10 @@ export default function Capabilities() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <span className="font-mono text-[8px] tracking-[0.1em] text-bone/25">
-            ATUAÇÃO REMOTA / PRESENCIAL SOB DEMANDA
+            ATENDEMOS REMOTO / PRESENCIAL SOB DEMANDA
           </span>
           <span className="font-mono text-[8px] tracking-[0.1em] text-bone/25">
-            CONTRATOS POR PROJETO OU RETAINER
+            CONTRATO POR PROJETO OU ACOMPANHAMENTO MENSAL
           </span>
         </div>
       </div>

@@ -24,9 +24,9 @@ const jetbrains = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mzen.tech"),
-  title: "mzen.tech — Arquitetura de Software & Sistemas Críticos",
+  title: "mzen.tech — Tecnologia que não deixa o seu negócio parar",
   description:
-    "Consultoria independente de engenharia. Arquitetura de software, sistemas críticos, IA aplicada e modernização de plataformas para operações que não podem parar.",
+    "Consultoria independente de tecnologia. Criamos, modernizamos e cuidamos de sistemas para empresas que não podem parar — com custo previsível, sem burocracia e sem intermediários.",
   keywords: [
     "arquitetura de software",
     "consultoria de tecnologia",
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "mzen.tech" }],
   openGraph: {
-    title: "mzen.tech — Arquitetura de Software & Sistemas Críticos",
+    title: "mzen.tech — Tecnologia que não deixa o seu negócio parar",
     description:
-      "Engenharia independente para operações que não podem parar. Arquitetura, software e IA aplicada.",
+      "Sistemas que não caem quando o negócio não pode parar. Do diagnóstico à entrega, sem enrolação.",
     type: "website",
     locale: "pt_BR",
     images: [{ url: "/images/estrutura-01.jpg", width: 1400, height: 1051, alt: "Arquitetura de concreto em alto contraste" }],

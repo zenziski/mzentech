@@ -1,6 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+type RenderMode = "halftone" | "ascii";
+
+const DENSITY_STEPS = [1, 1.2, 1.45, 1.7, 2];
+const DEFAULT_DENSITY_INDEX = 2;
 
 type Seg = {
   ax: number;
@@ -523,6 +528,29 @@ function slopeGlyph(dx: number, dy: number) {
 
 export default function AsciiCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [mode, setMode] = useState<RenderMode>("halftone");
+  const [densityIndex, setDensityIndex] = useState(DEFAULT_DENSITY_INDEX);
+  const modeRef = useRef<RenderMode>(mode);
+  const densityRef = useRef<number>(DENSITY_STEPS[densityIndex]);
+  const resizeRef = useRef<() => void>(() => {});
+  const redrawRef = useRef<() => void>(() => {});
+
+  const changeMode = (next: RenderMode) => {
+    setMode(next);
+    modeRef.current = next;
+    redrawRef.current();
+  };
+
+  const changeDensity = (delta: number) => {
+    const next = Math.min(
+      DENSITY_STEPS.length - 1,
+      Math.max(0, densityIndex + delta),
+    );
+    if (next === densityIndex) return;
+    setDensityIndex(next);
+    densityRef.current = DENSITY_STEPS[next];
+    resizeRef.current();
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -598,7 +626,7 @@ export default function AsciiCanvas() {
     function sizeCanvas() {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.8);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvasEl.width = Math.max(1, Math.round(width * dpr));
       canvasEl.height = Math.max(1, Math.round(height * dpr));
       canvasEl.style.width = `${width}px`;
@@ -607,10 +635,12 @@ export default function AsciiCanvas() {
       buffer.height = canvasEl.height;
       drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+      const density = densityRef.current || 1;
       fontPx =
-        width < 640
-          ? clamp(width / 43, 8, 10.5)
-          : clamp(width / 128, 10, 15);
+        (width < 640
+          ? clamp(width / 74, 6, 8)
+          : clamp(width / 218, 7.5, 11)) / density;
+      fontPx = clamp(fontPx, 3.2, 16);
       fontFamily = getFontFamily();
       drawCtx.font = `${fontPx}px ${fontFamily}`;
       cellWidth = Math.max(fontPx * 0.54, drawCtx.measureText("MMMMMMMMMM").width / 10);
@@ -942,23 +972,53 @@ export default function AsciiCanvas() {
       drawCtx.textAlign = "center";
       drawCtx.textBaseline = "middle";
 
-      for (let bucket = 0; bucket < grayBuckets.length; bucket += 1) {
-        const data = grayBuckets[bucket];
-        if (data.length === 0) continue;
-        drawCtx.fillStyle = `rgba(244,244,244,${GRAY_BUCKETS[bucket]})`;
-        for (let index = 0; index < data.length; index += 3) {
-          drawCtx.fillText(String.fromCharCode(data[index + 2]), data[index], data[index + 1]);
-        }
-      }
+      const minCell = Math.min(cellWidth, cellHeight);
+      const maxRadius = minCell * 0.52;
 
-      for (let bucket = 0; bucket < orangeBuckets.length; bucket += 1) {
-        const data = orangeBuckets[bucket];
-        if (data.length === 0) continue;
-        drawCtx.fillStyle = `rgba(255,69,0,${ORANGE_BUCKETS[bucket]})`;
-        for (let index = 0; index < data.length; index += 3) {
-          drawCtx.fillText(String.fromCharCode(data[index + 2]), data[index], data[index + 1]);
+      const paintDots = (
+        buckets: number[][],
+        alphas: string[],
+        color: string,
+      ) => {
+        for (let bucket = 0; bucket < buckets.length; bucket += 1) {
+          const data = buckets[bucket];
+          if (data.length === 0) continue;
+          const coverage = (bucket + 1) / buckets.length;
+          const radius = maxRadius * Math.sqrt(coverage);
+          drawCtx.fillStyle = `rgba(${color},${alphas[bucket]})`;
+          drawCtx.beginPath();
+          for (let index = 0; index < data.length; index += 3) {
+            const x = data[index];
+            const y = data[index + 1];
+            drawCtx.moveTo(x + radius, y);
+            drawCtx.arc(x, y, radius, 0, Math.PI * 2);
+          }
+          drawCtx.fill();
         }
-      }
+      };
+
+      const paintGlyphs = (
+        buckets: number[][],
+        alphas: string[],
+        color: string,
+      ) => {
+        for (let bucket = 0; bucket < buckets.length; bucket += 1) {
+          const data = buckets[bucket];
+          if (data.length === 0) continue;
+          drawCtx.fillStyle = `rgba(${color},${alphas[bucket]})`;
+          for (let index = 0; index < data.length; index += 3) {
+            drawCtx.fillText(
+              String.fromCharCode(data[index + 2]),
+              data[index],
+              data[index + 1],
+            );
+          }
+        }
+      };
+
+      const painter = modeRef.current === "ascii" ? paintGlyphs : paintDots;
+      painter(grayBuckets, GRAY_BUCKETS, "244,244,244");
+      painter(orangeBuckets, ORANGE_BUCKETS, "255,69,0");
 
       compositeCtx.setTransform(1, 0, 0, 1, 0, 0);
       compositeCtx.fillStyle = "#0A0A0A";
@@ -1029,6 +1089,14 @@ export default function AsciiCanvas() {
       }
     }
 
+    resizeRef.current = () => {
+      sizeCanvas();
+      if (reduced) render(0);
+    };
+    redrawRef.current = () => {
+      if (reduced) render(0);
+    };
+
     sizeCanvas();
     updateScroll();
     render(0);
@@ -1054,6 +1122,8 @@ export default function AsciiCanvas() {
     return () => {
       cancelAnimationFrame(frame);
       cancelAnimationFrame(resizeFrame);
+      resizeRef.current = () => {};
+      redrawRef.current = () => {};
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("blur", onPointerLeave);
@@ -1064,5 +1134,71 @@ export default function AsciiCanvas() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} className="ascii-canvas" aria-hidden="true" />;
+  return (
+    <>
+      <canvas ref={canvasRef} className="ascii-canvas" aria-hidden="true" />
+
+      <div className="fixed bottom-20 right-3 z-40 select-none border border-bone/20 bg-ink/85 px-2.5 py-2 font-mono backdrop-blur-[6px] md:bottom-5 md:right-5">
+        <div className="flex items-center gap-2">
+          <span className="text-[8px] tracking-[0.14em] text-bone/40">MODO</span>
+          <span className="h-2.5 w-px bg-bone/15" aria-hidden="true" />
+          <div className="flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => changeMode("ascii")}
+              aria-pressed={mode === "ascii"}
+              className={`px-2 py-1 text-[8px] tracking-[0.12em] transition-colors ${
+                mode === "ascii"
+                  ? "bg-signal text-ink"
+                  : "text-bone/50 hover:text-bone"
+              }`}
+            >
+              ASCII
+            </button>
+            <button
+              type="button"
+              onClick={() => changeMode("halftone")}
+              aria-pressed={mode === "halftone"}
+              className={`px-2 py-1 text-[8px] tracking-[0.12em] transition-colors ${
+                mode === "halftone"
+                  ? "bg-signal text-ink"
+                  : "text-bone/50 hover:text-bone"
+              }`}
+            >
+              HALFTONE
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-1.5 flex items-center justify-between gap-2">
+          <span className="text-[8px] tracking-[0.14em] text-bone/40">
+            DENSIDADE
+          </span>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => changeDensity(-1)}
+              disabled={densityIndex === 0}
+              aria-label="Diminuir densidade"
+              className="flex h-5 w-5 items-center justify-center border border-bone/20 text-[11px] leading-none text-bone/70 transition-colors hover:border-signal hover:text-signal disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              −
+            </button>
+            <span className="w-8 text-center text-[9px] tabular-nums text-bone/70">
+              {DENSITY_STEPS[densityIndex]}x
+            </span>
+            <button
+              type="button"
+              onClick={() => changeDensity(1)}
+              disabled={densityIndex === DENSITY_STEPS.length - 1}
+              aria-label="Aumentar densidade"
+              className="flex h-5 w-5 items-center justify-center border border-bone/20 text-[11px] leading-none text-bone/70 transition-colors hover:border-signal hover:text-signal disabled:cursor-not-allowed disabled:opacity-30"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }

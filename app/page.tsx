@@ -9,7 +9,7 @@ const structuredData = {
   "@type": "ProfessionalService",
   name: "mzen.tech",
   description:
-    "Consultoria independente de engenharia de software, arquitetura de sistemas críticos e IA aplicada.",
+    "Consultoria independente de tecnologia que cria, moderniza e cuida de sistemas para empresas que não podem parar.",
   areaServed: ["BR", "Global"],
   knowsAbout: [
     "Arquitetura de software",
@@ -17,7 +17,7 @@ const structuredData = {
     "Engenharia de IA",
     "Modernização de sistemas legados",
   ],
-  email: "ola@mzen.tech",
+  email: "matheus.zenziski@gmail.com",
   address: {
     "@type": "PostalAddress",
     addressLocality: "São Paulo",

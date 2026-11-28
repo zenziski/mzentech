@@ -40,7 +40,7 @@ export default function Header() {
             </span>
             <span className="mb-2 h-[3px] w-[3px] bg-signal transition-transform duration-300 group-hover:scale-150" />
             <span className="eyebrow hidden truncate text-bone/40 sm:inline">
-              // CONSULTORIA DE ENGENHARIA
+              // ARQUITETURA & SISTEMAS
             </span>
           </a>
 

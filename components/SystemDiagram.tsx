@@ -41,7 +41,7 @@ export default function SystemDiagram({ spec, code }: SystemDiagramProps) {
     <figure className="relative border border-bone/15 bg-ink/55">
       <div className="flex items-center justify-between border-b border-bone/10 px-3 py-2">
         <span className="font-mono text-[8px] tracking-[0.12em] text-bone/40">
-          BLUEPRINT / {code}
+          VISÃO GERAL / {code}
         </span>
         <span className="font-mono text-[8px] text-bone/25">mzen.systems</span>
       </div>
@@ -50,7 +50,7 @@ export default function SystemDiagram({ spec, code }: SystemDiagramProps) {
         <svg
           viewBox="0 0 480 280"
           role="img"
-          aria-label="Diagrama de arquitetura do projeto"
+          aria-label="Esquema simples de como o projeto funciona"
           className="w-full"
         >
           <defs>
@@ -122,7 +122,7 @@ export default function SystemDiagram({ spec, code }: SystemDiagramProps) {
               />
               <text
                 x={node.x + 9}
-                y={node.y + 20}
+                y={node.sub ? node.y + node.h / 2 - 4 : node.y + node.h / 2 + 3.5}
                 fill={node.accent ? "#0A0A0A" : "#F4F4F4"}
                 fillOpacity={node.accent ? 0.88 : 0.85}
                 fontSize="10"
@@ -134,9 +134,9 @@ export default function SystemDiagram({ spec, code }: SystemDiagramProps) {
               {node.sub ? (
                 <text
                   x={node.x + 9}
-                  y={node.y + 34}
+                  y={node.y + node.h / 2 + 9.5}
                   fill={node.accent ? "#0A0A0A" : "#F4F4F4"}
-                  fillOpacity={node.accent ? 0.62 : 0.36}
+                  fillOpacity={node.accent ? 0.62 : 0.55}
                   fontSize="7"
                   fontFamily="var(--font-jetbrains), monospace"
                   letterSpacing=".08em"
