@@ -133,9 +133,6 @@ export default function Hero() {
                   <span className="font-mono text-[8px] tracking-[0.1em] text-bone/55">
                     RESPOSTA &lt; 24H
                   </span>
-                  <span className="font-mono text-[8px] tracking-[0.1em] text-bone/55">
-                    SLOTS: 02 / Q1
-                  </span>
                 </div>
               </div>
             </motion.aside>

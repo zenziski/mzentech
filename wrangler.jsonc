@@ -1,10 +1,14 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "mzen-tech",
+  "name": "mzentech",
   "compatibility_date": "2026-11-27",
   "assets": {
     "directory": "./out",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    { "pattern": "mzen.tech", "custom_domain": true },
+    { "pattern": "www.mzen.tech", "custom_domain": true }
+  ]
 }
